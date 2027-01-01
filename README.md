@@ -14,14 +14,14 @@ Maven 项目：
 <dependency>
   <groupId>io.github.isud-opensource</groupId>
   <artifactId>isud-sdk-java</artifactId>
-  <version>1.0.1</version>
+  <version>1.1.0</version>
 </dependency>
 ```
 
 Gradle 项目：
 
 ```groovy
-implementation 'io.github.isud-opensource:isud-sdk-java:1.0.1'
+implementation 'io.github.isud-opensource:isud-sdk-java:1.1.0'
 ```
 
 ## 三步跑通（Time-to-Hello-World < 3 分钟）

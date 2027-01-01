@@ -53,7 +53,7 @@ public final class Client implements AutoCloseable {
         this.mcpBaseURL = trimSlash(b.mcpBaseURL != null ? b.mcpBaseURL : MCP_BASE_URL);
         this.timeout = b.timeout != null ? b.timeout : Duration.ofSeconds(30);
         this.maxRetries = b.maxRetries;
-        this.userAgent = b.userAgent != null ? b.userAgent : "isud-sdk-java/1.0.1";
+        this.userAgent = b.userAgent != null ? b.userAgent : "isud-sdk-java/1.1.0";
         this.http = b.transport == null ? HttpClient.newBuilder().connectTimeout(timeout).build() : null;
         this.transport = b.transport;
     }
