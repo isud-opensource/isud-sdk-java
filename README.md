@@ -72,9 +72,10 @@ public class Demo {
 | `queryRequestLog` | GET /ip/requests |
 | `getMcpHealth` | GET /mcp/health |
 | `callMcp` | POST /mcp |
+| `queryGlobalTrademarks` | GET /ip/trademark/global（全球 28 法域商标全库检索，1 点） |
 | `queryVienna` | GET /ip/vienna/query（图形检索 VCL10 / 以图搜图） |
 | `queryGazette` | GET /ip/gazette/query（CN 公告 / 全球事件） |
-| `queryReview` | GET /ip/review/query（CNIPA 评审文书 298 万） |
+| `queryReview` | GET /ip/review/query（CNIPA 三类文书 405.2 万，category 分类） |
 | `queryIpr` | GET /ip/ipr/query（海关备案 12 万，可选接入） |
 
 四个数据能力方法均为 GET、读类 1 点/次，接收 `Map<String,?>` 参数，返回 `Object`（原始 `data` JSON 解析后的 Map/List，结构随 `mode` 变化）：
@@ -82,7 +83,8 @@ public class Demo {
 ```java
 Map<String, Object> p = new LinkedHashMap<>(); p.put("mode", "codes"); p.put("q", "王冠");
 Object codes = client.queryVienna(p);
-Object docs  = client.queryReview(Collections.singletonMap("q", "华为"));
+Object global = client.queryGlobalTrademarks(Map.of("q", "APPLE", "office", "US,WO", "limit", 10));
+Object docs  = client.queryReview(Map.of("q", "华为", "category", "opposition")); // category: review/opposition/registration
 Object filings = client.queryIpr(Collections.singletonMap("q", "华为"));
 ```
 

@@ -345,6 +345,13 @@ public final class Client implements AutoCloseable {
     // ---- 数据能力：图形检索 / 商标公告 / 评审文书 / 海关备案（GET，读类 1 点）----
     // 返回 data 原始对象（Map/List，结构随 mode 变化），由调用方按传入 mode 解析。
 
+    /** 全球 28 法域商标全库检索（1.57 亿条，读类 1 点）。 */
+    public Object queryGlobalTrademarks(Map<String, ?> params) {
+        ReqOpts o = new ReqOpts(); o.path = "/ip/trademark/global";
+        if (params != null) params.forEach((k, v) -> { if (v != null) o.query.put(k, String.valueOf(v)); });
+        return request(o);
+    }
+
     /** 图形检索：维也纳 VCL10 / 关键词换码 / 分类树 / 以图搜图。 */
     public Object queryVienna(Map<String, ?> params) {
         ReqOpts o = new ReqOpts(); o.path = "/ip/vienna/query";
@@ -359,7 +366,7 @@ public final class Client implements AutoCloseable {
         return request(o);
     }
 
-    /** 评审文书：CNIPA 298 万裁定书。 */
+    /** 三类商标文书：CNIPA 405.2 万（review/opposition/registration）。 */
     public Object queryReview(Map<String, ?> params) {
         ReqOpts o = new ReqOpts(); o.path = "/ip/review/query";
         if (params != null) params.forEach((k, v) -> { if (v != null) o.query.put(k, String.valueOf(v)); });

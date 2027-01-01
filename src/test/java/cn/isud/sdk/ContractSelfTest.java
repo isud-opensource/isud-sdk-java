@@ -111,7 +111,7 @@ public final class ContractSelfTest {
         // 4b. 四个数据能力端点走 GET 且参数透传
         System.out.println("TestDataCapabilityEndpoints:");
         String[][] dcCases = {
-            {"queryVienna", "/ip/vienna/query"}, {"queryGazette", "/ip/gazette/query"},
+            {"queryGlobalTrademarks", "/ip/trademark/global"}, {"queryVienna", "/ip/vienna/query"}, {"queryGazette", "/ip/gazette/query"},
             {"queryReview", "/ip/review/query"}, {"queryIpr", "/ip/ipr/query"},
         };
         for (String[] tc : dcCases) {
@@ -122,8 +122,10 @@ public final class ContractSelfTest {
                 return resp(200, env("0000", "{\"ok\":true}"), hdr());
             }).build();
             Map<String, Object> p = new LinkedHashMap<>(); p.put("q", "华为");
+            if ("queryReview".equals(name)) p.put("category", "opposition");
             Object data;
-            if ("queryVienna".equals(name)) data = dc.queryVienna(p);
+            if ("queryGlobalTrademarks".equals(name)) data = dc.queryGlobalTrademarks(p);
+            else if ("queryVienna".equals(name)) data = dc.queryVienna(p);
             else if ("queryGazette".equals(name)) data = dc.queryGazette(p);
             else if ("queryReview".equals(name)) data = dc.queryReview(p);
             else data = dc.queryIpr(p);
